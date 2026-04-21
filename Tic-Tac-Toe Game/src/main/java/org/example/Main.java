@@ -1,33 +1,44 @@
 package org.example;
+import java.util.Random;
+
 /**
  * TicTacToe
- * UC1 initializes and displays an empty Tic-Tac-Toe board.
+ * UC2 performs a toss and assigns symbols.
  */
 public class Main {
 
-    static char[][] board = new char[3][3];
+    static boolean isHumanTurn;
+    static char humanSymbol;
+    static char computerSymbol;
 
     public static void main(String[] args) {
-        initializeBoard();
-        printBoard();
+        tossAndAssignSymbols();
+        displayTossResult();
     }
 
-    static void initializeBoard() {
-        for (int row = 0; row < 3; row++) {
-            for (int col = 0; col < 3; col++) {
-                board[row][col] = '-';
-            }
+    static void tossAndAssignSymbols() {
+        Random rand = new Random();
+        int toss = rand.nextInt(2);
+
+        if (toss == 0) {
+            isHumanTurn = true;
+            humanSymbol = 'X';
+            computerSymbol = 'O';
+        } else {
+            isHumanTurn = false;
+            humanSymbol = 'O';
+            computerSymbol = 'X';
         }
     }
 
-    static void printBoard() {
-        System.out.println("-------------------");
-        for (int row = 0; row < 3; row++) {
-            for (int col = 0; col < 3; col++) {
-                System.out.print("| " + board[row][col] + " ");
-            }
-            System.out.println("|");
-            System.out.println("-------------------");
+    static void displayTossResult() {
+        if (isHumanTurn) {
+            System.out.println("Human plays first");
+        } else {
+            System.out.println("Computer plays first");
         }
+
+        System.out.println("Human: " + humanSymbol);
+        System.out.println("Computer: " + computerSymbol);
     }
 }
