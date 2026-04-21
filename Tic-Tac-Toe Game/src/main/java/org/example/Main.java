@@ -1,22 +1,28 @@
 package org.example;
 /**
  * TicTacToe
- * UC4 converts slot number into row and column indices.
+ * UC5 checks if a move is valid.
  */
 public class Main {
 
+    static char[][] board = {
+            {'-', '-', '-'},
+            {'-', '-', '-'},
+            {'-', '-', '-'}
+    };
+
     public static void main(String[] args) {
-        int slot = 7;
-
-        System.out.println("Row: " + getRowFromSlot(slot));
-        System.out.println("Column: " + getColFromSlot(slot));
+        System.out.println(isValidMove(1, 1));
     }
 
-    static int getRowFromSlot(int slot) {
-        return (slot - 1) / 3;
-    }
+    static boolean isValidMove(int row, int col) {
 
-    static int getColFromSlot(int slot) {
-        return (slot - 1) % 3;
+        // Check bounds
+        if (row < 0 || row >= 3 || col < 0 || col >= 3) {
+            return false;
+        }
+
+        // Check if cell is empty
+        return board[row][col] == '-';
     }
 }
