@@ -1,20 +1,22 @@
 package org.example;
-import java.util.Scanner;
-
 /**
  * TicTacToe
- * UC3 reads a slot number from the user.
+ * UC4 converts slot number into row and column indices.
  */
 public class Main {
 
     public static void main(String[] args) {
-        int slot = getUserSlot();
-        System.out.println("Slot entered: " + slot);
+        int slot = 7;
+
+        System.out.println("Row: " + getRowFromSlot(slot));
+        System.out.println("Column: " + getColFromSlot(slot));
     }
 
-    static int getUserSlot() {
-        Scanner scanner = new Scanner(System.in);
-        System.out.print("Enter slot (1-9): ");
-        return scanner.nextInt();
+    static int getRowFromSlot(int slot) {
+        return (slot - 1) / 3;
+    }
+
+    static int getColFromSlot(int slot) {
+        return (slot - 1) % 3;
     }
 }
