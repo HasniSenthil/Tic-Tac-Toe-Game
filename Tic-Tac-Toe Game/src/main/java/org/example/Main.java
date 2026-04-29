@@ -1,52 +1,63 @@
 package org.example;
 /**
  * TicTacToe
- * UC8 controls the continuous game loop and alternates
- * turns until the game ends.
+ * UC9 checks whether a player has won by examining
+ * rows, columns, and diagonals.
  */
-public class Main{
+public class Main {
 
-    static boolean isHumanTurn = true;
-    static boolean gameOver = false;
+    static char[][] board = {
+            {'X', 'X', 'X'},
+            {'O', '-', 'O'},
+            {'-', '-', '-'}
+    };
 
     /**
-     * Entry point of the program. Demonstrates the structure
-     * of a continuous game loop.
+     * Entry point of the program. Tests the win-check logic.
      */
     public static void main(String[] args) {
+        System.out.println(hasWon('X'));
+    }
 
-        while (!gameOver) {
+    /**
+     * Checks all possible winning patterns for the given symbol.
+     * Input: Player symbol
+     * Output: true if win detected.
+     */
+    static boolean hasWon(char symbol) {
 
-            if (isHumanTurn) {
-                System.out.println("Human's Turn");
-                // Here you will call human move logic (UC3 + UC4 + UC5 + UC6)
-            } else {
-                System.out.println("Computer's Turn");
-                // Here you will call computerMove() (UC7)
-            }
-
-            // Placeholder checks (to be implemented in next UC)
-            if (checkWin() || checkDraw()) {
-                gameOver = true;
-                System.out.println("Game Over!");
-            } else {
-                // Switch turn
-                isHumanTurn = !isHumanTurn;
+        // Check rows
+        for (int i = 0; i < 3; i++) {
+            if (board[i][0] == symbol &&
+                    board[i][1] == symbol &&
+                    board[i][2] == symbol) {
+                return true;
             }
         }
-    }
 
-    /**
-     * Placeholder for win checking logic (UC9).
-     */
-    static boolean checkWin() {
-        return false;
-    }
+        // Check columns
+        for (int i = 0; i < 3; i++) {
+            if (board[0][i] == symbol &&
+                    board[1][i] == symbol &&
+                    board[2][i] == symbol) {
+                return true;
+            }
+        }
 
-    /**
-     * Placeholder for draw checking logic.
-     */
-    static boolean checkDraw() {
+        // Check main diagonal
+        if (board[0][0] == symbol &&
+                board[1][1] == symbol &&
+                board[2][2] == symbol) {
+            return true;
+        }
+
+        // Check anti-diagonal
+        if (board[0][2] == symbol &&
+                board[1][1] == symbol &&
+                board[2][0] == symbol) {
+            return true;
+        }
+
         return false;
     }
 }
