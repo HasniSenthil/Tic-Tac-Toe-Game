@@ -1,75 +1,52 @@
 package org.example;
-import java.util.Random;
-
 /**
  * TicTacToe
- * UC7 allows the computer to make a random valid move
- * by reusing slot conversion and validation logic.
+ * UC8 controls the continuous game loop and alternates
+ * turns until the game ends.
  */
 public class Main{
 
-    static char[][] board = {
-            {'-', '-', '-'},
-            {'-', '-', '-'},
-            {'-', '-', '-'}
-    };
-
-    static char computerSymbol = 'O';
+    static boolean isHumanTurn = true;
+    static boolean gameOver = false;
 
     /**
-     * Entry point of the program. Triggers the computer move.
+     * Entry point of the program. Demonstrates the structure
+     * of a continuous game loop.
      */
     public static void main(String[] args) {
-        computerMove();
-        printBoard();
+
+        while (!gameOver) {
+
+            if (isHumanTurn) {
+                System.out.println("Human's Turn");
+                // Here you will call human move logic (UC3 + UC4 + UC5 + UC6)
+            } else {
+                System.out.println("Computer's Turn");
+                // Here you will call computerMove() (UC7)
+            }
+
+            // Placeholder checks (to be implemented in next UC)
+            if (checkWin() || checkDraw()) {
+                gameOver = true;
+                System.out.println("Game Over!");
+            } else {
+                // Switch turn
+                isHumanTurn = !isHumanTurn;
+            }
+        }
     }
 
     /**
-     * Generates random slot values until a valid move is found,
-     * then places the computer symbol on the board.
+     * Placeholder for win checking logic (UC9).
      */
-    static void computerMove() {
-        Random rand = new Random();
-
-        while (true) {
-            int slot = rand.nextInt(9) + 1; // 1–9
-
-            int row = getRowFromSlot(slot);
-            int col = getColFromSlot(slot);
-
-            if (isValidMove(row, col)) {
-                placeMove(row, col, computerSymbol);
-                break;
-            }
-        }
+    static boolean checkWin() {
+        return false;
     }
 
-    // --- Reused logic from previous UCs ---
-
-    static int getRowFromSlot(int slot) {
-        return (slot - 1) / 3;
-    }
-
-    static int getColFromSlot(int slot) {
-        return (slot - 1) % 3;
-    }
-
-    static boolean isValidMove(int row, int col) {
-        return board[row][col] == '-';
-    }
-
-    static void placeMove(int row, int col, char symbol) {
-        board[row][col] = symbol;
-    }
-
-    static void printBoard() {
-        System.out.println("-------------");
-        for (int i = 0; i < 3; i++) {
-            for (int j = 0; j < 3; j++) {
-                System.out.print("| " + board[i][j] + " ");
-            }
-            System.out.println("|");
-            System.out.println("-------------");
-        }
+    /**
+     * Placeholder for draw checking logic.
+     */
+    static boolean checkDraw() {
+        return false;
     }
 }
